@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#155eef">
+  <title>Learn Digital — Belajar TIK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome"><span class="brand-mark">L</span><span>learn<span class="brand-blue">digital</span></span></a>
+      <div class="top-actions"><span id="modePill" class="mode-pill">Mode demo</span><button id="headerLogin" class="btn btn-outline">Masuk</button><button id="headerLogout" class="btn btn-dark hidden">Keluar</button></div>
+    </header>
+
+    <main>
+      <section id="landingView" class="landing">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="dot"></span> PLATFORM BELAJAR TIK GRATIS</span>
+            <h1>Upgrade skill digitalmu.<br><span>Mulai dari sini.</span></h1>
+            <p>Belajar teknologi, informasi, dan komunikasi dengan materi terarah, latihan interaktif, serta bantuan AI Tutor.</p>
+            <div class="hero-buttons"><button class="btn btn-primary btn-lg" id="startStudent">Masuk sebagai Siswa <span>→</span></button><button class="btn btn-light btn-lg" id="startTeacher">Masuk sebagai Guru/Admin</button></div>
+            <div class="hero-proof"><span>✓ Gratis</span><span>✓ Sertifikat setiap level</span><span>✓ Belajar fleksibel</span></div>
+          </div>
+          <div class="hero-art">
+            <div class="art-card art-main"><div class="art-top"><span class="art-icon">✦</span><span class="art-status">● Sedang belajar</span></div><div class="art-title">Digital Skills<br>for Everyone</div><div class="art-sub">Belajar sedikit demi sedikit, berkembang setiap hari.</div><div class="progress-label"><span>Progres belajar</span><b>75%</b></div><div class="progress"><i></i></div><div class="art-bottom"><span>📘 12 materi</span><span>🏅 3 level</span></div></div>
+            <div class="float-card float-one">🤖 <span><b>AI Tutor</b><small>Siap membantu belajar</small></span></div>
+            <div class="float-card float-two">🏆 <span><b>Sertifikat</b><small>Di setiap level</small></span></div>
+            <div class="decor decor-a"></div><div class="decor decor-b"></div>
+          </div>
+        </div>
+        <section class="feature-strip"><div><b>01</b><span><strong>Materi terstruktur</strong><small>Belajar dari dasar hingga mahir</small></span></div><div><b>02</b><span><strong>Latihan & ujian</strong><small>Ukur pemahamanmu</small></span></div><div><b>03</b><span><strong>AI Tutor</strong><small>Teman belajar kapan saja</small></span></div><div><b>04</b><span><strong>Sertifikat</strong><small>Apresiasi setiap pencapaian</small></span></div></section>
+      </section>
+
+      <section id="authView" class="auth-wrap hidden">
+        <div class="auth-card">
+          <button class="back-link" id="backHome">← Kembali</button>
+          <div class="auth-heading"><span class="brand-mark">L</span><h2>Selamat datang!</h2><p>Pilih jenis akun untuk melanjutkan.</p></div>
+          <div class="role-picker"><button class="role-option active" data-role="student"><span>🎓</span><b>Siswa</b><small>Belajar dan ikut pelatihan</small></button><button class="role-option" data-role="teacher_admin"><span>🧑‍🏫</span><b>Guru/Admin</b><small>Kelola Learn Digital</small></button></div>
+          <form id="authForm"><label>Email<input id="email" type="email" placeholder="nama@email.com" required autocomplete="email"></label><label>Password<input id="password" type="password" placeholder="Minimal 6 karakter" required minlength="6" autocomplete="current-password"></label><label id="nameLabel" class="hidden">Nama lengkap<input id="fullName" type="text" placeholder="Nama lengkap"></label><div id="authMessage" class="message hidden"></div><button class="btn btn-primary btn-block" id="authSubmit" type="submit">Masuk sebagai Siswa</button></form>
+          <p class="auth-switch"><span id="switchText">Belum punya akun?</span> <button id="switchMode">Daftar sekarang</button></p>
+          <p class="demo-note">Belum menghubungkan Supabase? Gunakan tombol demo di bawah untuk mencoba tampilan.</p>
+          <div class="demo-actions"><button class="btn btn-outline" id="demoStudent">Coba sebagai Siswa</button><button class="btn btn-outline" id="demoTeacher">Coba sebagai Guru/Admin</button></div>
+        </div>
+      </section>
+
+      <section id="dashboardView" class="dashboard hidden">
+        <aside class="sidebar"><a class="brand side-brand" href="#"><span class="brand-mark">L</span><span>learn<span class="brand-blue">digital</span></span></a><div class="side-user"><div class="avatar" id="userAvatar">S</div><div><b id="userName">Pengguna</b><small id="userRole">Siswa</small></div></div><nav id="sideNav"></nav><div class="sidebar-bottom"><div class="help-box"><b>Butuh bantuan?</b><small>Tanyakan pada AI Tutor.</small><button id="openAIFromSide">Buka AI Tutor →</button></div><button class="nav-item" id="sideLogout">↪ Keluar</button></div></aside>
+        <div class="dash-main"><div class="dash-header"><div><div class="crumb">Learn Digital / <span id="crumbRole">Dashboard</span></div><h1 id="welcomeTitle">Selamat datang!</h1><p id="welcomeSub">Lanjutkan perjalanan belajarmu hari ini.</p></div><div class="dash-header-right"><span class="date-chip" id="todayLabel"></span><div class="avatar small-avatar" id="headerAvatar">S</div></div></div>
+          <div id="dashContent"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="aiPanel" class="ai-panel hidden"><div class="ai-head"><div class="ai-avatar">✦</div><div><b>Learn Digital AI</b><small>AI Tutor · Multitasking</small></div><button id="closeAI" aria-label="Tutup">×</button></div><div class="ai-tools"><button data-task="Jelaskan materi TIK tentang keamanan digital dengan contoh sederhana.">✧ Jelaskan</button><button data-task="Buatkan 5 soal kuis TIK beserta kunci dan pembahasannya.">▤ Buat kuis</button><button data-task="Buat rangkuman singkat tentang materi TIK yang sedang saya pelajari.">≡ Rangkuman</button></div><div id="aiMessages" class="ai-messages"><div class="ai-bubble">Halo! Aku AI Tutor Learn Digital. Aku bisa membantu menjelaskan materi, membuat kuis, menyusun rangkuman, dan memeriksa jawaban. Mau mulai dari apa?</div></div><form id="aiForm" class="ai-compose"><textarea id="aiInput" rows="1" placeholder="Tulis pertanyaan atau beberapa tugas..."></textarea><button class="send-btn" type="submit">↑</button></form><div class="ai-foot">Periksa kembali jawaban AI. Jangan masukkan data pribadi atau kata sandi.</div></div>
+    <button id="aiLauncher" class="ai-launcher hidden"><span>✦</span> AI Tutor</button>
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
